@@ -1,0 +1,136 @@
+@startuml class-diagram-backend
+package "Models" {
+  class User {
+    +int Id
+    +string Username
+    +string Email
+    +string PasswordHash
+    +DateTime CreatedAt
+    +ICollection<TaskItem> Tasks
+  }
+  
+  class TaskItem {
+    +int Id
+    +string Title
+    +string Description
+    +TaskStatus Status
+    +TaskPriority Priority
+    +DateTime CreatedAt
+    +DateTime? DueDate
+    +int UserId
+    +User User
+  }
+  
+  enum TaskStatus {
+    Todo = 0
+    InProgress = 1
+    Done = 2
+  }
+  
+  enum TaskPriority {
+    Low = 0
+    Medium = 1
+    High = 2
+  }
+}
+
+package "DTOs" {
+  class RegisterDto {
+    +string Username
+    +string Email
+    +string Password
+  }
+  
+  class LoginDto {
+    +string Username
+    +string Password
+  }
+  
+  class AuthResponseDto {
+    +string Token
+    +string Username
+  }
+  
+  class TaskDto {
+    +int Id
+    +string Title
+    +string Description
+    +TaskStatus Status
+    +TaskPriority Priority
+    +DateTime CreatedAt
+    +DateTime? DueDate
+  }
+  
+  class CreateTaskDto {
+    +string Title
+    +string Description
+    +TaskPriority Priority
+    +DateTime? DueDate
+  }
+  
+  class UpdateTaskDto {
+    +string? Title
+    +string? Description
+    +TaskStatus? Status
+    +TaskPriority? Priority
+    +DateTime? DueDate
+  }
+}
+
+package "Data" {
+  class AppDbContext {
+    +DbSet<User> Users
+    +DbSet<TaskItem> Tasks
+    +OnModelCreating(ModelBuilder)
+    +SaveChanges()
+    +SaveChangesAsync()
+    -UpdateTimestamps()
+  }
+}
+
+package "Services" {
+  interface IAuthService {
+    +Task<AuthResponseDto?> Register(RegisterDto)
+    +Task<AuthResponseDto?> Login(LoginDto)
+  }
+  
+  class AuthService {
+    -AppDbContext _context
+    -IConfiguration _configuration
+    +Task<AuthResponseDto?> Register(RegisterDto)
+    +Task<AuthResponseDto?> Login(LoginDto)
+    -string GenerateJwtToken(User)
+  }
+}
+
+package "Controllers" {
+  class AuthController {
+    -IAuthService _authService
+    +Task<IActionResult> Register(RegisterDto)
+    +Task<IActionResult> Login(LoginDto)
+  }
+  
+  class TasksController {
+    -AppDbContext _context
+    +Task<ActionResult<IEnumerable<TaskDto>>> GetTasks()
+    +Task<ActionResult<TaskDto>> GetTask(int)
+    +Task<ActionResult<TaskDto>> CreateTask(CreateTaskDto)
+    +Task<IActionResult> UpdateTask(int, UpdateTaskDto)
+    +Task<IActionResult> DeleteTask(int)
+    -int GetUserId()
+  }
+}
+
+User "1" -- "*" TaskItem : ma wiele
+TaskItem -- TaskStatus
+TaskItem -- TaskPriority
+
+AuthService ..|> IAuthService
+AuthService --> AppDbContext
+AuthController --> IAuthService
+TasksController --> AppDbContext
+
+AppDbContext --> User
+AppDbContext --> TaskItem
+
+@enduml

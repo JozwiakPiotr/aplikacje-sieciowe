@@ -1,0 +1,52 @@
+@startuml architecture
+!define RECTANGLE class
+
+skinparam component {
+  BackgroundColor<<frontend>> LightBlue
+  BackgroundColor<<backend>> LightGreen
+  BackgroundColor<<database>> LightYellow
+  BorderColor Black
+}
+
+package "Warstwa Frontend" {
+  [React Application] <<frontend>>
+  [Nginx Reverse Proxy] <<frontend>>
+}
+
+package "Warstwa Backend" {
+  [ASP.NET Core API] <<backend>>
+  [Entity Framework Core] <<backend>>
+  [JWT Authentication] <<backend>>
+}
+
+package "Warstwa Danych" {
+  database "PostgreSQL" <<database>>
+}
+
+[React Application] --> [Nginx Reverse Proxy] : HTTP/HTTPS
+[Nginx Reverse Proxy] --> [ASP.NET Core API] : /api/*
+[ASP.NET Core API] --> [JWT Authentication] : używa
+[ASP.NET Core API] --> [Entity Framework Core] : używa
+[Entity Framework Core] --> [PostgreSQL] : Npgsql
+
+note right of [React Application]
+  - React Router
+  - Axios HTTP Client
+  - Context API
+  - Responsive UI
+end note
+
+note right of [ASP.NET Core API]
+  - Controllers
+  - Services
+  - DTOs
+  - CORS
+end note
+
+note right of [PostgreSQL]
+  - Users
+  - Tasks
+  - Migrations
+end note
+
+@enduml

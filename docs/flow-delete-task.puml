@@ -1,0 +1,55 @@
+@startuml delete-task
+actor User
+participant "React UI" as UI
+participant "Nginx" as Nginx
+participant "TasksController" as Controller
+participant "JWT Middleware" as JWT
+database "PostgreSQL" as DB
+
+User -> UI: Kliknie "Delete" na zadaniu
+activate UI
+
+UI -> UI: Wyświetl confirm dialog\n"Are you sure you want to delete this task?"
+
+User -> UI: Potwierdza usunięcie
+
+UI -> Nginx: DELETE /api/tasks/{id}\nHeader: Authorization: Bearer {token}
+activate Nginx
+
+Nginx -> JWT: Weryfikuj JWT token
+activate JWT
+
+JWT -> JWT: Wyciągnij UserId z tokenu
+JWT --> Controller: Request z UserId
+deactivate JWT
+activate Controller
+
+Controller -> Controller: GetUserId() z Claims
+
+Controller -> DB: SELECT * FROM Tasks\nWHERE Id = ? AND UserId = ?
+activate DB
+DB --> Controller: Task entity lub null
+deactivate DB
+
+alt Zadanie nie znalezione lub nie należy do użytkownika
+    Controller --> Nginx: 404 Not Found
+    Nginx --> UI: 404 Not Found
+    UI --> User: Wyświetl błąd
+else Zadanie znalezione
+    Controller -> DB: DELETE FROM Tasks\nWHERE Id = ?
+    activate DB
+    DB --> Controller: Success
+    deactivate DB
+    
+    Controller --> Nginx: 204 No Content
+    deactivate Controller
+    Nginx --> UI: 204 No Content
+    deactivate Nginx
+    
+    UI -> UI: Usuń zadanie z lokalnego stanu\n(bez ponownego ładowania z API)
+    
+    UI --> User: Wyświetl zaktualizowaną listę zadań\n(zadanie zniknęło)
+    deactivate UI
+end
+
+@enduml

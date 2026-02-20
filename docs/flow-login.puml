@@ -1,0 +1,61 @@
+@startuml login
+actor User
+participant "React UI" as UI
+participant "Nginx" as Nginx
+participant "AuthController" as Controller
+participant "AuthService" as Service
+participant "BCrypt" as BCrypt
+database "PostgreSQL" as DB
+
+User -> UI: Wypełnia formularz logowania\n(username, password)
+activate UI
+
+UI -> UI: Walidacja formularza
+UI -> Nginx: POST /api/auth/login
+activate Nginx
+
+Nginx -> Controller: POST /auth/login
+activate Controller
+
+Controller -> Service: Login(LoginDto)
+activate Service
+
+Service -> DB: SELECT * FROM Users\nWHERE Username = ?
+activate DB
+DB --> Service: User entity lub null
+deactivate DB
+
+alt User nie znaleziony
+    Service --> Controller: null
+    Controller --> Nginx: 401 Unauthorized\n{"message": "Invalid credentials"}
+    Nginx --> UI: 401 Unauthorized
+    UI --> User: Wyświetl błąd logowania
+else User znaleziony
+    Service -> BCrypt: Verify(password, user.PasswordHash)
+    activate BCrypt
+    BCrypt --> Service: bool (true/false)
+    deactivate BCrypt
+    
+    alt Hasło niepoprawne
+        Service --> Controller: null
+        Controller --> Nginx: 401 Unauthorized
+        Nginx --> UI: 401 Unauthorized
+        UI --> User: Wyświetl błąd logowania
+    else Hasło poprawne
+        Service -> Service: GenerateJwtToken(user)
+        Service --> Controller: AuthResponseDto(token, username)
+        deactivate Service
+        
+        Controller --> Nginx: 200 OK\n{"token": "...", "username": "..."}
+        deactivate Controller
+        Nginx --> UI: 200 OK
+        deactivate Nginx
+        
+        UI -> UI: localStorage.setItem('token', token)
+        UI -> UI: localStorage.setItem('username', username)
+        UI --> User: Przekieruj na Dashboard
+        deactivate UI
+    end
+end
+
+@enduml

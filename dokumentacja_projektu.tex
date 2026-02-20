@@ -1,0 +1,907 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{polish}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+%  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={pl},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+	\centering
+	% Logo uczelni (opcjonalnie - odkomentuj jeśli masz plik z logo)
+	% \includegraphics[width=0.4\textwidth]{logo_uczelni.png}
+	
+	\vspace*{1cm}
+	
+	% Nazwa Uczelni i Wydziału
+	{\Huge \textbf{POLITECHNIKA ŚLĄSKA}} \\
+	\vspace{0.5cm}
+	{\LARGE WYDZIAŁ MATEMATYKI STOSOWANEJ}
+	
+	\vspace{3cm}
+	
+	% Nazwa Przedmiotu (zgodnie z sylabus.md)
+	{\Large \textbf{Przedmiot:} Aplikacje sieciowe i webowe}
+	
+	\vspace{1.5cm}
+	
+	% Tytuł dokumentu i projektu
+	{\Huge \textbf{DOKUMENTACJA PROJEKTU}} \\
+	\vspace{0.5cm}
+	{\huge Aplikacja TaskManager}
+	
+	\vspace{4cm}
+	
+	% Dane autora (wyrównane do prawej dla estetyki)
+	\begin{flushright}
+		\Large
+		\textbf{Autor:} Piotr Jóźwiak \\
+		\textbf{Kierunek:} Informatyka
+	\end{flushright}
+	
+	\vfill
+	
+	% Data i miejsce
+	{\Large Wrocław, Luty 2026}
+	
+\end{titlepage}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Task Manager - Dokumentacja
+projektu}\label{task-manager---dokumentacja-projektu}
+
+\subsection{Opis projektu}\label{opis-projektu}
+
+Task Manager to pełnoprawna aplikacja webowa do zarządzania zadaniami,
+umożliwiająca użytkownikom: - Rejestrację i bezpieczne logowanie -
+Tworzenie, edycję, usuwanie zadań (pełny CRUD) - Organizację zadań
+według statusu (Todo, In Progress, Done) - Priorytetyzację zadań (Low,
+Medium, High) - Ustawianie terminów wykonania - Filtrowanie zadań według
+statusu
+
+\subsection{Użyte technologie}\label{uux17cyte-technologie}
+
+\subsubsection{Backend}\label{backend}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Technologia & Wersja & Przeznaczenie \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ASP.NET Core & 10.0 & Framework do budowy REST API \\
+Entity Framework Core & 10.0 & ORM do komunikacji z bazą danych \\
+PostgreSQL & 16 & Relacyjna baza danych \\
+Npgsql & 10.0 & Provider PostgreSQL dla EF Core \\
+JWT Bearer & 10.0 & Uwierzytelnianie użytkowników \\
+BCrypt.Net & 4.1 & Hashowanie haseł \\
+\end{longtable}
+
+\subsubsection{Frontend}\label{frontend}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Technologia & Wersja & Przeznaczenie \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+React & 18 & Biblioteka do budowy UI \\
+Vite & 6 & Narzędzie do budowania aplikacji \\
+React Router & 6 & Routing w aplikacji SPA \\
+Axios & 1.x & Klient HTTP do komunikacji z API \\
+CSS3 & - & Stylowanie komponentów \\
+\end{longtable}
+
+\subsubsection{DevOps}\label{devops}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Technologia & Przeznaczenie \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Docker & Konteneryzacja aplikacji \\
+Docker Compose & Orkiestracja kontenerów \\
+Nginx & Reverse proxy i serwer statyczny \\
+\end{longtable}
+
+\subsection{Architektura systemu}\label{architektura-systemu}
+
+Projekt wykorzystuje \textbf{architekturę trójwarstwową} (three-tier
+architecture) z wyraźnym podziałem odpowiedzialności.
+
+\textbf{Diagram architektury:} \url{docs/architecture.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/architecture.png}
+\caption{Architektura systemu}
+\end{figure}
+
+\subsubsection{Struktura projektu
+Backend}\label{struktura-projektu-backend}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Katalog & Przeznaczenie \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Controllers/ & Kontrolery HTTP obsługujące żądania \\
+Services/ & Logika biznesowa \\
+Models/ & Modele danych (encje) \\
+Data/ & Kontekst bazy danych \\
+DTOs/ & Data Transfer Objects \\
+Migrations/ & Migracje EF Core \\
+\end{longtable}
+
+\subsubsection{Struktura projektu
+Frontend}\label{struktura-projektu-frontend}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Katalog & Przeznaczenie \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+src/components/ & Komponenty React \\
+src/pages/ & Strony aplikacji \\
+src/services/ & Serwisy komunikacji z API \\
+src/context/ & Context API dla stanu globalnego \\
+\end{longtable}
+
+\subsection{Schemat bazy danych}\label{schemat-bazy-danych}
+
+\textbf{Diagram bazy danych:} \url{docs/database.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/database.png}
+\caption{Schemat bazy danych}
+\end{figure}
+
+\subsubsection{Tabela: Users}\label{tabela-users}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2647}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1471}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4118}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kolumna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ograniczenia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Opis
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Id & INTEGER & PRIMARY KEY, AUTO INCREMENT & Unikalny identyfikator
+użytkownika \\
+Username & VARCHAR(255) & NOT NULL, UNIQUE & Nazwa użytkownika
+(login) \\
+Email & VARCHAR(255) & NOT NULL, UNIQUE & Adres email użytkownika \\
+PasswordHash & VARCHAR(255) & NOT NULL & Zahashowane hasło (BCrypt) \\
+CreatedAt & TIMESTAMP & NOT NULL, DEFAULT UTC NOW & Data utworzenia
+konta \\
+\end{longtable}
+
+\subsubsection{Tabela: Tasks}\label{tabela-tasks}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2647}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1471}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4118}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kolumna
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Typ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ograniczenia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Opis
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Id & INTEGER & PRIMARY KEY, AUTO INCREMENT & Unikalny identyfikator
+zadania \\
+Title & VARCHAR(255) & NOT NULL & Tytuł zadania \\
+Description & TEXT & NOT NULL & Szczegółowy opis zadania \\
+Status & INTEGER & NOT NULL & Status: 0=Todo, 1=InProgress, 2=Done \\
+Priority & INTEGER & NOT NULL & Priorytet: 0=Low, 1=Medium, 2=High \\
+CreatedAt & TIMESTAMP & NOT NULL, DEFAULT UTC NOW & Data utworzenia
+zadania \\
+DueDate & TIMESTAMP & NULLABLE & Opcjonalny termin wykonania \\
+UserId & INTEGER & NOT NULL, FOREIGN KEY & ID właściciela zadania \\
+\end{longtable}
+
+\subsubsection{Relacje}\label{relacje}
+
+\begin{itemize}
+\tightlist
+\item
+  Tasks.UserId → Users.Id (FOREIGN KEY)
+\item
+  ON DELETE CASCADE - usunięcie użytkownika usuwa wszystkie jego zadania
+\end{itemize}
+
+\subsubsection{Enumeracje}\label{enumeracje}
+
+\textbf{TaskStatus:} - 0 = Todo (Do zrobienia) - 1 = InProgress (W
+trakcie) - 2 = Done (Ukończone)
+
+\textbf{TaskPriority:} - 0 = Low (Niski priorytet) - 1 = Medium (Średni
+priorytet) - 2 = High (Wysoki priorytet)
+
+\subsection{Przepływ danych w
+systemie}\label{przepux142yw-danych-w-systemie}
+
+\subsubsection{1. Rejestracja
+użytkownika}\label{rejestracja-uux17cytkownika}
+
+\textbf{Diagram sekwencji:} \url{docs/flow-registration.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/registration.png}
+\caption{Przepływ rejestracji}
+\end{figure}
+
+\textbf{Sekwencja kroków:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Użytkownik wypełnia formularz rejestracji (username, email, password)
+\item
+  Frontend waliduje dane po stronie klienta
+\item
+  Frontend wysyła POST /api/auth/register
+\item
+  AuthController przekazuje dane do AuthService
+\item
+  Sprawdzenie unikalności username i email w bazie danych
+\item
+  Hashowanie hasła przy użyciu BCrypt
+\item
+  Zapis nowego użytkownika do bazy danych
+\item
+  Generowanie JWT token
+\item
+  Zwrot tokenu do frontend
+\item
+  Zapisanie tokenu w localStorage
+\item
+  Przekierowanie na Dashboard
+\end{enumerate}
+
+\subsubsection{2. Logowanie
+użytkownika}\label{logowanie-uux17cytkownika}
+
+\textbf{Diagram sekwencji:} \url{docs/flow-login.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/login.png}
+\caption{Przepływ logowania}
+\end{figure}
+
+\textbf{Sekwencja kroków:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Użytkownik wypełnia formularz logowania
+\item
+  Frontend wysyła POST /api/auth/login
+\item
+  Pobranie użytkownika z bazy danych po username
+\item
+  Weryfikacja hasła przy użyciu BCrypt.Verify()
+\item
+  Generowanie JWT token (ważność: 7 dni)
+\item
+  Zwrot tokenu do frontend
+\item
+  Zapisanie tokenu w localStorage
+\item
+  Przekierowanie na Dashboard
+\end{enumerate}
+
+\subsubsection{3. Tworzenie zadania}\label{tworzenie-zadania}
+
+\textbf{Diagram sekwencji:} \url{docs/flow-create-task.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/create-task.png}
+\caption{Przepływ tworzenia zadania}
+\end{figure}
+
+\textbf{Sekwencja kroków:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Użytkownik klika ``New Task''
+\item
+  Otwarcie TaskModal z pustym formularzem
+\item
+  Użytkownik wypełnia pola (title, description, priority, dueDate)
+\item
+  Frontend wysyła POST /api/tasks z tokenem JWT
+\item
+  JWT Middleware weryfikuje token i wyciąga UserId
+\item
+  TasksController tworzy TaskItem entity
+\item
+  Zapis do bazy danych
+\item
+  Zwrot utworzonego zadania
+\item
+  Odświeżenie listy zadań
+\end{enumerate}
+
+\subsubsection{4. Edycja zadania}\label{edycja-zadania}
+
+\textbf{Diagram sekwencji:} \url{docs/flow-update-task.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/update-task.png}
+\caption{Przepływ edycji zadania}
+\end{figure}
+
+\subsubsection{5. Usuwanie zadania}\label{usuwanie-zadania}
+
+\textbf{Diagram sekwencji:} \url{docs/flow-delete-task.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/delete-task.png}
+\caption{Przepływ usuwania zadania}
+\end{figure}
+
+\subsection{Opis endpointów API}\label{opis-endpointuxf3w-api}
+
+\subsubsection{Uwierzytelnianie (publiczne
+endpointy)}\label{uwierzytelnianie-publiczne-endpointy}
+
+\paragraph{POST /api/auth/register}\label{post-apiauthregister}
+
+Rejestracja nowego użytkownika.
+
+\textbf{Request Body:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"username"}\FunctionTok{:} \StringTok{"string"}\FunctionTok{,}
+  \DataTypeTok{"email"}\FunctionTok{:} \StringTok{"string"}\FunctionTok{,}
+  \DataTypeTok{"password"}\FunctionTok{:} \StringTok{"string"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 200 OK:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"token"}\FunctionTok{:} \StringTok{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."}\FunctionTok{,}
+  \DataTypeTok{"username"}\FunctionTok{:} \StringTok{"john\_doe"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 400 Bad Request:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"message"}\FunctionTok{:} \StringTok{"Username or email already exists"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{POST /api/auth/login}\label{post-apiauthlogin}
+
+Logowanie istniejącego użytkownika.
+
+\textbf{Request Body:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"username"}\FunctionTok{:} \StringTok{"string"}\FunctionTok{,}
+  \DataTypeTok{"password"}\FunctionTok{:} \StringTok{"string"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 200 OK:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"token"}\FunctionTok{:} \StringTok{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."}\FunctionTok{,}
+  \DataTypeTok{"username"}\FunctionTok{:} \StringTok{"john\_doe"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 401 Unauthorized:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"message"}\FunctionTok{:} \StringTok{"Invalid credentials"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Zadania (chronione endpointy - wymagają JWT
+token)}\label{zadania-chronione-endpointy---wymagajux105-jwt-token}
+
+Wszystkie endpointy zadań wymagają nagłówka:
+
+\begin{verbatim}
+Authorization: Bearer {jwt-token}
+\end{verbatim}
+
+\paragraph{GET /api/tasks}\label{get-apitasks}
+
+Pobiera wszystkie zadania zalogowanego użytkownika.
+
+\textbf{Response 200 OK:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\OtherTok{[}
+  \FunctionTok{\{}
+    \DataTypeTok{"id"}\FunctionTok{:} \DecValTok{1}\FunctionTok{,}
+    \DataTypeTok{"title"}\FunctionTok{:} \StringTok{"Zrobić zakupy"}\FunctionTok{,}
+    \DataTypeTok{"description"}\FunctionTok{:} \StringTok{"Kupić mleko, chleb, masło"}\FunctionTok{,}
+    \DataTypeTok{"status"}\FunctionTok{:} \DecValTok{0}\FunctionTok{,}
+    \DataTypeTok{"priority"}\FunctionTok{:} \DecValTok{1}\FunctionTok{,}
+    \DataTypeTok{"createdAt"}\FunctionTok{:} \StringTok{"2024{-}01{-}15T10:30:00Z"}\FunctionTok{,}
+    \DataTypeTok{"dueDate"}\FunctionTok{:} \StringTok{"2024{-}01{-}20T18:00:00Z"}
+  \FunctionTok{\}}
+\OtherTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\paragraph{GET /api/tasks/\{id\}}\label{get-apitasksid}
+
+Pobiera szczegóły pojedynczego zadania.
+
+\textbf{Response 200 OK:} Obiekt TaskDto
+
+\textbf{Response 404 Not Found:} Zadanie nie istnieje lub nie należy do
+użytkownika
+
+\paragraph{POST /api/tasks}\label{post-apitasks}
+
+Tworzy nowe zadanie.
+
+\textbf{Request Body:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"title"}\FunctionTok{:} \StringTok{"Nowe zadanie"}\FunctionTok{,}
+  \DataTypeTok{"description"}\FunctionTok{:} \StringTok{"Szczegółowy opis"}\FunctionTok{,}
+  \DataTypeTok{"priority"}\FunctionTok{:} \DecValTok{1}\FunctionTok{,}
+  \DataTypeTok{"dueDate"}\FunctionTok{:} \StringTok{"2024{-}01{-}30T18:00:00Z"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 201 Created:} Utworzone zadanie
+
+\paragraph{PUT /api/tasks/\{id\}}\label{put-apitasksid}
+
+Aktualizuje istniejące zadanie.
+
+\textbf{Request Body (wszystkie pola opcjonalne):}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"title"}\FunctionTok{:} \StringTok{"Zaktualizowany tytuł"}\FunctionTok{,}
+  \DataTypeTok{"description"}\FunctionTok{:} \StringTok{"Nowy opis"}\FunctionTok{,}
+  \DataTypeTok{"status"}\FunctionTok{:} \DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"priority"}\FunctionTok{:} \DecValTok{2}\FunctionTok{,}
+  \DataTypeTok{"dueDate"}\FunctionTok{:} \StringTok{"2024{-}02{-}01T12:00:00Z"}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Response 204 No Content:} Aktualizacja zakończona sukcesem
+
+\paragraph{DELETE /api/tasks/\{id\}}\label{delete-apitasksid}
+
+Usuwa zadanie.
+
+\textbf{Response 204 No Content:} Usunięcie zakończone sukcesem
+
+\subsubsection{Kody odpowiedzi HTTP}\label{kody-odpowiedzi-http}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Kod & Nazwa & Opis \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+200 & OK & Żądanie zakończone sukcesem \\
+201 & Created & Zasób utworzony \\
+204 & No Content & Operacja zakończona sukcesem \\
+400 & Bad Request & Błędne dane wejściowe \\
+401 & Unauthorized & Brak autoryzacji \\
+404 & Not Found & Zasób nie istnieje \\
+500 & Internal Server Error & Błąd serwera \\
+\end{longtable}
+
+\subsection{Diagramy klas}\label{diagramy-klas}
+
+\subsubsection{Backend - Diagram klas}\label{backend---diagram-klas}
+
+\textbf{Diagram klas backend:} \url{docs/class-diagram-backend.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/class-diagram-backend.png}
+\caption{Diagram klas backend}
+\end{figure}
+
+\textbf{Warstwy:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Models} - encje User, TaskItem oraz enumeracje TaskStatus,
+  TaskPriority
+\item
+  \textbf{DTOs} - obiekty transferu danych dla API
+\item
+  \textbf{Data} - AppDbContext zarządzający połączeniem z bazą
+\item
+  \textbf{Services} - logika biznesowa (AuthService)
+\item
+  \textbf{Controllers} - warstwa API (AuthController, TasksController)
+\end{itemize}
+
+\subsubsection{Frontend - Diagram
+komponentów}\label{frontend---diagram-komponentuxf3w}
+
+\textbf{Diagram komponentów frontend:}
+\url{docs/class-diagram-frontend.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/class-diagram-frontend.png}
+\caption{Diagram komponentów frontend}
+\end{figure}
+
+\textbf{Warstwy:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pages} - Login, Register, Dashboard
+\item
+  \textbf{Components} - TaskModal, PrivateRoute
+\item
+  \textbf{Context} - AuthContext, AuthProvider
+\item
+  \textbf{Services} - authService, taskService, api
+\end{itemize}
+
+\subsection{Diagram wdrożenia}\label{diagram-wdroux17cenia}
+
+\textbf{Diagram wdrożenia:} \url{docs/deployment.puml}
+
+\begin{figure}
+\centering
+\includegraphics{docs/deployment.png}
+\caption{Diagram wdrożenia}
+\end{figure}
+
+\textbf{Architektura kontenerowa:}
+
+Aplikacja składa się z trzech kontenerów Docker:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{taskmanager-frontend} (port 3000)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Nginx jako reverse proxy i serwer plików statycznych
+  \item
+    Buildy produkcyjne React
+  \item
+    Przekierowuje /api/* do backendu
+  \end{itemize}
+\item
+  \textbf{taskmanager-backend} (port 5000)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    ASP.NET Core API
+  \item
+    Entity Framework Core
+  \item
+    Automatyczne migracje przy starcie
+  \end{itemize}
+\item
+  \textbf{taskmanager-db} (port 5433)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    PostgreSQL 16
+  \item
+    Persistent volume dla danych
+  \item
+    Healthcheck: pg\_isready
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Uruchomienie projektu}\label{uruchomienie-projektu}
+
+\subsubsection{Wymagania systemowe}\label{wymagania-systemowe}
+
+\begin{itemize}
+\tightlist
+\item
+  Docker 24.0+ i Docker Compose 2.0+
+\item
+  Porty 3000, 5000, 5433 dostępne
+\end{itemize}
+
+\subsubsection{Szybki start}\label{szybki-start}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker{-}compose}\NormalTok{ up }\AttributeTok{{-}d} \AttributeTok{{-}{-}build}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Dostęp do aplikacji}\label{dostux119p-do-aplikacji}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Serwis & Adres \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Frontend & http://localhost:3000 \\
+Backend API & http://localhost:5000 \\
+Database & localhost:5433 \\
+\end{longtable}
+
+\subsubsection{Zatrzymanie aplikacji}\label{zatrzymanie-aplikacji}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker{-}compose}\NormalTok{ down      }\CommentTok{\# Zatrzymaj kontenery}
+\ExtensionTok{docker{-}compose}\NormalTok{ down }\AttributeTok{{-}v}   \CommentTok{\# Zatrzymaj i usuń dane}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Funkcjonalności}\label{funkcjonalnoux15bci}
+
+\subsubsection{Moduł rejestracji}\label{moduux142-rejestracji}
+
+\begin{itemize}
+\tightlist
+\item
+  Formularz rejestracji z polami: username, email, password
+\item
+  Walidacja danych po stronie klienta
+\item
+  Walidacja unikalności username i email w bazie danych
+\item
+  Hashowanie hasła algorytmem BCrypt
+\item
+  Automatyczne logowanie po rejestracji
+\end{itemize}
+
+\subsubsection{Moduł logowania}\label{moduux142-logowania}
+
+\begin{itemize}
+\tightlist
+\item
+  Formularz logowania z polami: username, password
+\item
+  Weryfikacja credentials w bazie danych
+\item
+  Generowanie JWT token z czasem ważności 7 dni
+\item
+  Przechowywanie tokenu w localStorage
+\item
+  Automatyczne dodawanie tokenu do nagłówków HTTP
+\end{itemize}
+
+\subsubsection{Pełen CRUD dla zadań}\label{peux142en-crud-dla-zadaux144}
+
+\textbf{Create:} - Modal z formularzem tworzenia zadania - Pola: title,
+description, priority, dueDate - Status automatycznie ustawiany na
+``Todo''
+
+\textbf{Read:} - Lista wszystkich zadań użytkownika - Filtrowanie zadań
+według statusu - Kolorowe oznaczenia priorytetów i statusów
+
+\textbf{Update:} - Modal z formularzem edycji - Możliwość zmiany
+wszystkich pól - Partial update - tylko przesłane pola są aktualizowane
+
+\textbf{Delete:} - Przycisk ``Delete'' na karcie zadania - Okno
+potwierdzenia przed usunięciem - Weryfikacja właściciela zadania
+
+\subsubsection{Interfejs użytkownika}\label{interfejs-uux17cytkownika}
+
+\begin{itemize}
+\tightlist
+\item
+  Responsywny design
+\item
+  Gradient koloru głównego
+\item
+  Spójne zaokrąglenia i cienie
+\item
+  Płynne przejścia na hover
+\item
+  Formularze z walidacją i komunikatami błędów
+\end{itemize}
+
+\end{document}

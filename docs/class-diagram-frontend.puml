@@ -1,0 +1,106 @@
+@startuml class-diagram-frontend
+package "Pages" {
+  class Login {
+    -username: string
+    -password: string
+    -error: string
+    +handleSubmit()
+  }
+  
+  class Register {
+    -username: string
+    -email: string
+    -password: string
+    -error: string
+    +handleSubmit()
+  }
+  
+  class Dashboard {
+    -tasks: TaskDto[]
+    -showModal: boolean
+    -editingTask: TaskDto?
+    -filter: string
+    +loadTasks()
+    +handleDelete(id)
+    +handleEdit(task)
+    +handleSave(taskData)
+    +handleLogout()
+  }
+}
+
+package "Components" {
+  class TaskModal {
+    -title: string
+    -description: string
+    -priority: number
+    -status: number
+    -dueDate: string
+    +handleSubmit()
+  }
+  
+  class PrivateRoute {
+    +render()
+  }
+}
+
+package "Context" {
+  class AuthContext {
+    -user: User?
+    -token: string?
+    +login(token, username)
+    +logout()
+  }
+  
+  class AuthProvider {
+    +AuthContext.Provider
+  }
+}
+
+package "Services" {
+  class authService {
+    +register(username, email, password)
+    +login(username, password)
+  }
+  
+  class taskService {
+    +getTasks()
+    +getTask(id)
+    +createTask(task)
+    +updateTask(id, task)
+    +deleteTask(id)
+  }
+  
+  class api {
+    -baseURL: string
+    -interceptors
+  }
+}
+
+class App {
+  +render()
+}
+
+App --> AuthProvider
+App --> Login
+App --> Register
+App --> Dashboard
+App --> PrivateRoute
+
+Dashboard --> TaskModal
+Dashboard --> taskService
+Dashboard --> AuthContext
+
+Login --> authService
+Login --> AuthContext
+
+Register --> authService
+Register --> AuthContext
+
+PrivateRoute --> AuthContext
+
+authService --> api
+taskService --> api
+
+api --> "Backend API"
+
+@enduml

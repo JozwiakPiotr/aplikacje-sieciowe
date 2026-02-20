@@ -1,0 +1,42 @@
+@startuml database
+!define Table(name,desc) class name as "desc" << (T,#FFAAAA) >>
+!define primary_key(x) <u>x</u>
+!define foreign_key(x) <i>x</i>
+
+entity "Users" as users {
+  primary_key(Id) : int
+  --
+  Username : string <<unique>>
+  Email : string <<unique>>
+  PasswordHash : string
+  CreatedAt : timestamp
+}
+
+entity "Tasks" as tasks {
+  primary_key(Id) : int
+  --
+  Title : string
+  Description : string
+  Status : int (0=Todo, 1=InProgress, 2=Done)
+  Priority : int (0=Low, 1=Medium, 2=High)
+  CreatedAt : timestamp
+  DueDate : timestamp (nullable)
+  foreign_key(UserId) : int
+}
+
+users ||--o{ tasks : "ma wiele"
+
+note right of users
+  <b>Indeksy:</b>
+  - Username (unique)
+  - Email (unique)
+end note
+
+note right of tasks
+  <b>Relacje:</b>
+  - UserId -> Users.Id
+  <b>Kaskadowe usuwanie:</b>
+  - Usunięcie User usuwa Tasks
+end note
+
+@enduml

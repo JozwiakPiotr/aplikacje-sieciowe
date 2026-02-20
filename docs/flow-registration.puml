@@ -1,0 +1,59 @@
+@startuml registration
+actor User
+participant "React UI" as UI
+participant "Nginx" as Nginx
+participant "AuthController" as Controller
+participant "AuthService" as Service
+participant "BCrypt" as BCrypt
+database "PostgreSQL" as DB
+
+User -> UI: Wypełnia formularz rejestracji\n(username, email, password)
+activate UI
+
+UI -> UI: Walidacja formularza
+UI -> Nginx: POST /api/auth/register
+activate Nginx
+
+Nginx -> Controller: POST /auth/register
+activate Controller
+
+Controller -> Service: Register(RegisterDto)
+activate Service
+
+Service -> DB: Sprawdź czy username\nlub email istnieje
+activate DB
+DB --> Service: Wynik sprawdzenia
+deactivate DB
+
+alt Username lub email już istnieje
+    Service --> Controller: null
+    Controller --> Nginx: 400 Bad Request\n{"message": "Username or email already exists"}
+    Nginx --> UI: 400 Bad Request
+    UI --> User: Wyświetl błąd
+else Dane są unikalne
+    Service -> BCrypt: HashPassword(password)
+    activate BCrypt
+    BCrypt --> Service: passwordHash
+    deactivate BCrypt
+    
+    Service -> DB: INSERT INTO Users\n(username, email, passwordHash, createdAt)
+    activate DB
+    DB --> Service: User entity
+    deactivate DB
+    
+    Service -> Service: GenerateJwtToken(user)
+    Service --> Controller: AuthResponseDto(token, username)
+    deactivate Service
+    
+    Controller --> Nginx: 200 OK\n{"token": "...", "username": "..."}
+    deactivate Controller
+    Nginx --> UI: 200 OK
+    deactivate Nginx
+    
+    UI -> UI: localStorage.setItem('token', token)
+    UI -> UI: localStorage.setItem('username', username)
+    UI --> User: Przekieruj na Dashboard
+    deactivate UI
+end
+
+@enduml

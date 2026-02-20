@@ -1,0 +1,69 @@
+@startuml update-task
+actor User
+participant "React UI" as UI
+participant "Nginx" as Nginx
+participant "TasksController" as Controller
+participant "JWT Middleware" as JWT
+database "PostgreSQL" as DB
+
+User -> UI: Kliknie "Edit" na zadaniu
+activate UI
+UI -> UI: Otwórz TaskModal z danymi zadania
+
+User -> UI: Modyfikuje pola\n(title, description, status, priority, dueDate)
+UI -> UI: Walidacja formularza
+
+UI -> Nginx: PUT /api/tasks/{id}\nHeader: Authorization: Bearer {token}
+activate Nginx
+
+Nginx -> JWT: Weryfikuj JWT token
+activate JWT
+
+JWT -> JWT: Wyciągnij UserId z tokenu
+JWT --> Controller: Request z UserId
+deactivate JWT
+activate Controller
+
+Controller -> Controller: GetUserId() z Claims
+
+Controller -> DB: SELECT * FROM Tasks\nWHERE Id = ? AND UserId = ?
+activate DB
+DB --> Controller: Task entity lub null
+deactivate DB
+
+alt Zadanie nie znalezione lub nie należy do użytkownika
+    Controller --> Nginx: 404 Not Found
+    Nginx --> UI: 404 Not Found
+    UI --> User: Wyświetl błąd
+else Zadanie znalezione
+    Controller -> Controller: Aktualizuj pola Task entity\n(tylko te, które zostały przesłane)
+    
+    Controller -> DB: UPDATE Tasks SET\ntitle=?, description=?, status=?,\npriority=?, dueDate=?\nWHERE Id=?
+    activate DB
+    DB --> Controller: Success
+    deactivate DB
+    
+    Controller --> Nginx: 204 No Content
+    deactivate Controller
+    Nginx --> UI: 204 No Content
+    deactivate Nginx
+    
+    UI -> UI: Zamknij TaskModal
+    UI -> Nginx: GET /api/tasks\n(odśwież listę)
+    activate Nginx
+    Nginx -> Controller: GET /tasks
+    activate Controller
+    Controller -> DB: SELECT * FROM Tasks\nWHERE UserId = ?
+    activate DB
+    DB --> Controller: Lista Tasks
+    deactivate DB
+    Controller --> Nginx: 200 OK + Lista TaskDto
+    deactivate Controller
+    Nginx --> UI: 200 OK
+    deactivate Nginx
+    
+    UI --> User: Wyświetl zaktualizowaną listę zadań
+    deactivate UI
+end
+
+@enduml

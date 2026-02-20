@@ -1,0 +1,63 @@
+@startuml create-task
+actor User
+participant "React UI" as UI
+participant "Nginx" as Nginx
+participant "TasksController" as Controller
+participant "JWT Middleware" as JWT
+database "PostgreSQL" as DB
+
+User -> UI: Kliknie "New Task"
+activate UI
+UI -> UI: Otwórz TaskModal
+
+User -> UI: Wypełnia formularz\n(title, description, priority, dueDate)
+UI -> UI: Walidacja formularza
+
+UI -> Nginx: POST /api/tasks\nHeader: Authorization: Bearer {token}
+activate Nginx
+
+Nginx -> JWT: Weryfikuj JWT token
+activate JWT
+
+alt Token nieprawidłowy lub wygasł
+    JWT --> Nginx: 401 Unauthorized
+    Nginx --> UI: 401 Unauthorized
+    UI --> User: Przekieruj na Login
+else Token prawidłowy
+    JWT -> JWT: Wyciągnij UserId z tokenu
+    JWT --> Controller: Request z UserId
+    deactivate JWT
+    activate Controller
+    
+    Controller -> Controller: GetUserId() z Claims
+    Controller -> Controller: Utwórz TaskItem entity\n(Status = Todo, CreatedAt = UtcNow)
+    
+    Controller -> DB: INSERT INTO Tasks\n(title, description, status, priority,\ncreatedAt, dueDate, userId)
+    activate DB
+    DB --> Controller: Created Task entity
+    deactivate DB
+    
+    Controller --> Nginx: 201 Created\nLocation: /api/tasks/{id}\nBody: TaskDto
+    deactivate Controller
+    Nginx --> UI: 201 Created
+    deactivate Nginx
+    
+    UI -> UI: Zamknij TaskModal
+    UI -> Nginx: GET /api/tasks\n(odśwież listę)
+    activate Nginx
+    Nginx -> Controller: GET /tasks
+    activate Controller
+    Controller -> DB: SELECT * FROM Tasks\nWHERE UserId = ?
+    activate DB
+    DB --> Controller: Lista Tasks
+    deactivate DB
+    Controller --> Nginx: 200 OK + Lista TaskDto
+    deactivate Controller
+    Nginx --> UI: 200 OK
+    deactivate Nginx
+    
+    UI --> User: Wyświetl zaktualizowaną listę zadań
+    deactivate UI
+end
+
+@enduml

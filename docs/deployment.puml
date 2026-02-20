@@ -1,0 +1,64 @@
+@startuml deployment
+!define CONTAINER rectangle
+
+node "Docker Host" {
+  
+  CONTAINER "Container: taskmanager-frontend" as frontend {
+    component "Nginx" as nginx
+    component "React Static Files" as react
+  }
+  
+  CONTAINER "Container: taskmanager-backend" as backend {
+    component "ASP.NET Core API" as api
+    component "Entity Framework Core" as ef
+  }
+  
+  CONTAINER "Container: taskmanager-db" as database {
+    database "PostgreSQL" as postgres
+  }
+  
+  CONTAINER "Volume: postgres_data" as volume
+}
+
+cloud "Internet" {
+  actor "User" as user
+  component "Browser" as browser
+}
+
+user --> browser : używa
+browser --> frontend : http://localhost:3000
+nginx --> react : serwuje
+nginx --> backend : proxy /api/*
+api --> ef : używa ORM
+ef --> postgres : Npgsql connection
+postgres --> volume : przechowuje dane
+
+note right of frontend
+  **Port:** 3000
+  **Obraz:** aplikacje_sieciowe-frontend
+  **Depends on:** backend
+end note
+
+note right of backend
+  **Port:** 5000
+  **Obraz:** aplikacje_sieciowe-backend
+  **Depends on:** postgres (healthy)
+  **Environment:**
+  - ConnectionStrings__DefaultConnection
+  - Jwt__Key
+  - Jwt__Issuer
+  - Jwt__Audience
+end note
+
+note right of database
+  **Port:** 5433 (host) -> 5432 (container)
+  **Obraz:** postgres:16
+  **Volume:** postgres_data
+  **Healthcheck:** pg_isready
+  **Environment:**
+  - POSTGRES_USER=postgres
+  - POSTGRES_PASSWORD=postgres
+  - POSTGRES_DB=taskmanager
+end note
+
+@enduml
